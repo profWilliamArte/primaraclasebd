@@ -1,0 +1,26 @@
+
+¿Qué es una base de datos?
+
+Una base de datos es un conjunto organizado de información o datos almacenados electrónicamente, que permiten su fácil acceso, gestión y actualización.
+
+Ciclo de diseño de bases de datos
+
+El diseño de bases de datos se compone de tres etapas fundamentales:
+
+Diseño conceptual:
+Se definen las entidades (elementos importantes como Alumnos, Profesores, Grados) y sus relaciones de forma abstracta mediante modelos como el entidad-relación (ER). Se piensa en los datos que necesita la organización sin importar cómo se almacenarán físicamente.
+
+Diseño lógico:
+Aquí se transforma el diseño conceptual en un esquema lógico adecuado para un sistema de gestión de bases de datos relacional. Se definen tablas, columnas, claves primarias y foráneas, y se asegura la integridad referencial. Se aplican reglas como la normalización para evitar redundancia y mejorar la estructura.
+
+Diseño físico:
+Se define cómo se almacenarán físicamente los datos en el sistema gestor, incluyendo índices, particiones y optimizaciones para rendimiento. Esta etapa depende del motor de base de datos.
+
+Claves y relaciones en bases de datos relacionales
+Clave primaria: Es una columna o conjunto de columnas que identifican exclusivamente cada fila en una tabla.
+
+Clave foránea: Es un campo que establece una relación con una clave primaria en otra tabla, garantizando la integridad referencial.
+
+Relaciones 1:N: Por ejemplo, un grado tiene muchas secciones, pero una sección pertenece a un solo grado.
+
+Relaciones N:M: Se pueden representar con tablas intermedias, por ejemplo, historial de alumno por grado para conservar las notas cuando cambian de grado.

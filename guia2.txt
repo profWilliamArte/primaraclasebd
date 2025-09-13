@@ -1,0 +1,60 @@
+ 1. ¿Qué es una Base de Datos Relacional?
+    Una base de datos relacional es un sistema que almacena información en tablas (como hojas de Excel), donde cada tabla tiene filas (registros) y columnas (campos o atributos).
+    Las tablas están relacionadas entre sí mediante claves, lo que permite organizar datos complejos sin duplicar información.
+
+2. Tablas, Filas y Columnas
+    Tabla: alumnos → representa una entidad del mundo real (personas que estudian).
+    Columnas: id, nombre, apellido, etc. → son las propiedades de esa entidad.
+    Filas: Cada registro → un alumno específico.
+
+    ✅ Regla de oro:
+    Una tabla = un tipo de entidad.
+    Ej: alumnos, profesores, materias → cada una es un tipo diferente de cosa. 
+
+3. Clave Primaria (PRIMARY KEY)
+    Es un campo único que identifica cada fila de una tabla.
+    AUTO_INCREMENT: Se genera solo, 1, 2, 3, 4...
+    PRIMARY KEY: Nadie más puede tener ese mismo valor.
+    ¡Como el ID de un usuario en tu estado de React!
+
+    💡 ¿Por qué es importante?
+    Si no tienes clave primaria, no puedes distinguir entre dos alumnos con el mismo nombre.
+
+ 4. Claves Foráneas (FOREIGN KEY)
+    Son campos que apuntan a la clave primaria de otra tabla.
+    Sirven para relacionar datos sin repetirlos.
+
+    💡En la BD, la relación se hace automática y con seguridad:
+    →   Si intentas asignar grado_id = 999 (que no existe), la BD lo rechaza.
+    
+5. Relaciones entre Tablas
+    Hay tres tipos básicos:
+    1:N (Uno a muchos) Un registro en A → muchos en B Un grado tiene muchos alumnos
+    N:1 (Muchos a uno)  Muchos en A → uno en B Muchos alumnos pertenecen a un solo grado
+    N:M (Muchos a muchos) Muchos en A ↔ Muchos en B Un alumno cursa muchas materias, una materia es cursada por muchos alumnos → ¡Se resuelve con una tabla intermedia!
+
+6. Normalización: No repetir datos
+    ❌ Mal: Repetir el nombre del grado en cada alumno
+     Cambias solo en grados: UPDATE grados SET nombre = 'Tercero' WHERE id = 3;
+    → ¡Automáticamente todos los alumnos reflejan el cambio!
+
+    💡 Normalización = evitar duplicidad. Es como usar useContext o Redux para compartir datos, no copiarlos. 
+
+ 7. Tipos de Datos basicos
+    INT                 Número entero                           let edad = 12;
+    VARCHAR(50)         Texto corto (hasta 50 chars)            let nombre = "Juan";
+    DATE                Fecha (YYYY-MM-DD)                      new Date("2024-03-15")
+    DECIMAL(4,2)        Número con decimales (hasta 99.99)      let nota = 8.50;
+    TEXT                Texto largo                             let comentario = "Muy buen desempeño...";
+    ENUM('A','B','C')   Solo valores permitidos                 `type Tipo = 'profesor'
+
+    💡DECIMAL(4,2) → 4 dígitos totales, 2 decimales → máximo: 99.99
+    Perfecto para notas (no uses FLOAT, puede dar errores de redondeo).
+
+ 8. Índices y Restricciones
+    UNIQUE          No permite duplicados       UNIQUE(grado_id, nombre)    
+        en secciones → solo una sección "A" por grado
+    NOT NULL Obliga a tener valor   nombre VARCHAR(100) NOT NULL
+        → todo alumno debe tener nombre
+    CHECK(nota BETWEEN 0 AND 20) Valida rango
+        Evita notas negativas o mayores a 10

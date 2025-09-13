@@ -1,0 +1,223 @@
+INSERT INTO grados (nombre) VALUES
+('1ro'),
+('2do'),
+('3ro'),
+('4to'),
+('5to'),
+('6to');
+
+INSERT INTO secciones (nombre, grado_id) VALUES
+('A', 1), ('B', 1),  -- 1ro
+('A', 2), ('B', 2),  -- 2do
+('A', 3), ('B', 3),  -- 3ro
+('A', 4), ('B', 4),  -- 4to
+('A', 5), ('B', 5),  -- 5to
+('A', 6), ('B', 6);  -- 6to
+
+INSERT INTO profesores (nombre, tipo, grado_id, email, telefono, fecha_contratacion) VALUES
+('María González', 'profesor', 1, 'maria.g@colegio.edu', '555-0101', '2020-02-15'),
+('Carlos Ruiz', 'profesor', 2, 'carlos.r@colegio.edu', '555-0102', '2019-03-10'),
+('Laura Martínez', 'profesor', 3, 'laura.m@colegio.edu', '555-0103', '2021-01-20'),
+('Roberto Díaz', 'profesor', 4, 'roberto.d@colegio.edu', '555-0104', '2018-08-05'),
+('Sofía López', 'profesor', 5, 'sofia.l@colegio.edu', '555-0105', '2020-09-12'),
+('Javier Pérez', 'profesor', 6, 'javier.p@colegio.edu', '555-0106', '2019-07-22'),
+('Ana Torres', 'coordinador', 3, 'ana.t@colegio.edu', '555-0200', '2017-05-10'), -- coordina 3ro
+('Pedro Fernández', 'director', NULL, 'pedro.f@colegio.edu', '555-0300', '2015-01-01'); -- director general
+
+
+INSERT INTO materias (nombre, grado_id) VALUES
+-- 1ro GRADO
+('Español', 1), ('Matemáticas', 1), ('Ciencias Naturales', 1), ('Educación Física', 1), ('Formación Ciudadana', 1),
+
+-- 2do GRADO
+('Español', 2), ('Matemáticas', 2), ('Ciencias Naturales', 2), ('Educación Física', 2), ('Formación Ciudadana', 2),
+
+-- 3ro GRADO
+('Español', 3), ('Matemáticas', 3), ('Ciencias Naturales', 3), ('Educación Física', 3), ('Formación Ciudadana', 3),
+
+-- 4to GRADO
+('Español', 4), ('Matemáticas', 4), ('Ciencias Sociales', 4), ('Educación Física', 4), ('Inglés', 4),
+
+-- 5to GRADO
+('Español', 5), ('Matemáticas', 5), ('Ciencias Sociales', 5), ('Educación Física', 5), ('Inglés', 5),
+
+-- 6to GRADO
+('Español', 6), ('Matemáticas', 6), ('Ciencias Sociales', 6), ('Educación Física', 6), ('Inglés', 6);
+
+
+
+INSERT INTO alumnos (nombre, apellido, fecha_nacimiento, grado_id, seccion_id) VALUES
+-- 1ro A
+('Lucía', 'Gómez', '2018-03-12', 1, 1),
+('Mateo', 'Fernández', '2018-07-22', 1, 1),
+('Valentina', 'Martínez', '2018-01-05', 1, 1),
+('Diego', 'Ramírez', '2018-11-30', 1, 1),
+('Isabella', 'Sánchez', '2018-06-18', 1, 1),
+('Sebastián', 'Díaz', '2018-09-03', 1, 1),
+('Camila', 'López', '2018-04-15', 1, 1),
+('Nicolás', 'Rodríguez', '2018-12-08', 1, 1),
+
+-- 1ro B
+('Sofía', 'Torres', '2018-02-20', 1, 2),
+('Emilio', 'Castro', '2018-08-14', 1, 2),
+('Martina', 'Pérez', '2018-05-28', 1, 2),
+('Benjamín', 'Ortiz', '2018-10-10', 1, 2),
+('Paula', 'Vargas', '2018-01-25', 1, 2),
+('Tomás', 'Mendoza', '2018-07-07', 1, 2),
+('Elena', 'Jiménez', '2018-09-19', 1, 2),
+('Felipe', 'Rojas', '2018-11-02', 1, 2),
+
+-- 2do A
+('Ana', 'García', '2017-04-10', 2, 3),
+('Lucas', 'Hernández', '2017-08-17', 2, 3),
+('Daniela', 'Moreno', '2017-02-03', 2, 3),
+('Joaquín', 'Cruz', '2017-12-05', 2, 3),
+('Valeria', 'Ruiz', '2017-06-21', 2, 3),
+('Manuel', 'Navarro', '2017-09-11', 2, 3),
+('Renata', 'Silva', '2017-03-28', 2, 3),
+('Andrés', 'Márquez', '2017-10-14', 2, 3),
+
+-- 2do B
+('Carla', 'Flores', '2017-05-15', 2, 4),
+('Diego', 'Alvarez', '2017-07-30', 2, 4),
+('Lucía', 'Blanco', '2017-01-18', 2, 4),
+('Mateo', 'Ramos', '2017-11-08', 2, 4),
+('Gabriela', 'Paredes', '2017-08-22', 2, 4),
+('Samuel', 'Contreras', '2017-06-09', 2, 4),
+('Victoria', 'Duarte', '2017-04-04', 2, 4),
+('Leonardo', 'González', '2017-10-27', 2, 4),
+
+-- 3ro A
+('Juliana', 'Morales', '2016-03-08', 3, 5),
+('Fernando', 'Rivas', '2016-09-12', 3, 5),
+('Camila', 'Medina', '2016-01-25', 3, 5),
+('Mateo', 'Castillo', '2016-10-15', 3, 5),
+('Isabel', 'Acosta', '2016-07-20', 3, 5),
+('Daniel', 'Soto', '2016-05-14', 3, 5),
+('Sara', 'Vega', '2016-02-28', 3, 5),
+('Alejandro', 'Ponce', '2016-11-03', 3, 5),
+
+-- 3ro B
+('Martina', 'Cabrera', '2016-04-16', 3, 6),
+('Lucas', 'Delgado', '2016-08-22', 3, 6),
+('Valentina', 'Gutiérrez', '2016-06-07', 3, 6),
+('Juan', 'Herrera', '2016-12-10', 3, 6),
+('Paulina', 'Luna', '2016-03-21', 3, 6),
+('Diego', 'Molina', '2016-10-05', 3, 6),
+('Emilia', 'Ochoa', '2016-01-19', 3, 6),
+('Tomás', 'Salazar', '2016-09-18', 3, 6),
+
+-- 4to A
+('Claudia', 'Ortega', '2015-05-11', 4, 7),
+('Mateo', 'Chávez', '2015-09-06', 4, 7),
+('Valeria', 'Santos', '2015-02-17', 4, 7),
+('Jorge', 'Gallardo', '2015-11-29', 4, 7),
+('Lucía', 'Márquez', '2015-07-04', 4, 7),
+('Ricardo', 'Reyes', '2015-04-22', 4, 7),
+('Adriana', 'Villalobos', '2015-01-30', 4, 7),
+('Ignacio', 'Cortés', '2015-10-12', 4, 7),
+
+-- 4to B
+('Sofía', 'Peralta', '2015-06-15', 4, 8),
+('Sebastián', 'Rivera', '2015-08-20', 4, 8),
+('Isabela', 'Romero', '2015-03-08', 4, 8),
+('Nicolás', 'Velasco', '2015-12-03', 4, 8),
+('Diana', 'Mendoza', '2015-05-27', 4, 8),
+('Fernanda', 'Lara', '2015-09-14', 4, 8),
+('Ángel', 'Zamora', '2015-02-11', 4, 8),
+('Catalina', 'Quintero', '2015-11-09', 4, 8),
+
+-- 5to A
+('Carolina', 'Guzmán', '2014-04-19', 5, 9),
+('Diego', 'Vidal', '2014-08-05', 5, 9),
+('Valentina', 'Serrano', '2014-01-28', 5, 9),
+('Mateo', 'Figueroa', '2014-10-16', 5, 9),
+('Luciana', 'Carrasco', '2014-06-12', 5, 9),
+('Julián', 'Navas', '2014-03-25', 5, 9),
+('Paula', 'Cortez', '2014-09-08', 5, 9),
+('Enzo', 'Mendoza', '2014-12-01', 5, 9),
+
+-- 5to B
+('Camila', 'López', '2014-05-17', 5, 10),
+('Benjamín', 'Ortiz', '2014-07-23', 5, 10),
+('Isabella', 'Hernández', '2014-02-14', 5, 10),
+('Tomás', 'Rojas', '2014-11-10', 5, 10),
+('Dolores', 'García', '2014-08-30', 5, 10),
+('Lucas', 'Vargas', '2014-06-07', 5, 10),
+('Emma', 'Suárez', '2014-04-11', 5, 10),
+('Maximiliano', 'Castro', '2014-10-22', 5, 10),
+
+-- 6to A
+('Sofía', 'Ramírez', '2013-03-10', 6, 11),
+('Mateo', 'Luna', '2013-09-18', 6, 11),
+('Valentina', 'Fernández', '2013-01-25', 6, 11),
+('Diego', 'Sánchez', '2013-11-03', 6, 11),
+('Luciana', 'Gómez', '2013-07-15', 6, 11),
+('Julián', 'Márquez', '2013-05-22', 6, 11),
+('Emilia', 'Torres', '2013-04-09', 6, 11),
+('Sebastián', 'Díaz', '2013-10-14', 6, 11),
+
+-- 6to B
+('Isabel', 'Pérez', '2013-06-05', 6, 12),
+('Nicolás', 'Castro', '2013-08-21', 6, 12),
+('Martina', 'Mendoza', '2013-02-19', 6, 12),
+('Tomás', 'Vargas', '2013-12-08', 6, 12),
+('Sofía', 'López', '2013-05-13', 6, 12),
+('Mateo', 'Rojas', '2013-09-10', 6, 12),
+('Valentina', 'Gutiérrez', '2013-03-27', 6, 12),
+('Benjamín', 'Ortega', '2013-11-17', 6, 12);
+
+
+INSERT INTO alumno_cursado (alumno_id, grado_id, fecha_inicio, fecha_fin, activo)
+SELECT id, grado_id, '2024-02-01', NULL, TRUE FROM alumnos;
+
+Bonus: ¿Qué pasa si quiero agregar "Arte" o "Tecnología"?
+Si estás trabajando con un colegio privado bilingüe o avanzado, podrías añadir una columna opcional en materias:
+
+ALTER TABLE materias ADD COLUMN es_optativa BOOLEAN DEFAULT FALSE;
+INSERT INTO materias (nombre, grado_id, es_optativa) VALUES
+('Arte', 3, TRUE),
+('Música', 4, TRUE),
+('Tecnología', 5, TRUE);
+
+1) alumno_cursado — Historial actual (todos están en su grado actual)
+    esta consulta automatiza la inserción:
+    Por cada alumno, crea un registro en alumno_cursado con su grado actual, inicio en febrero 2024, y activo = TRUE. 
+
+    ✅ ¡Esto es clave! Ahora cada alumno tiene su "historial activo". 
+
+-- Insertar 3 notas por materia por alumno (para 3ro a 6to grado)
+-- Cada alumno tendrá 3 notas: febrero, mayo y agosto (trimestres típicos en Venezuela)
+INSERT INTO notas (alumno_cursado_id, materia_id, nota, fecha, observaciones)
+SELECT
+    ac.id AS alumno_cursado_id,
+    m.id AS materia_id,
+    ROUND(6 + RAND() * 14) AS nota, -- RANGO REALISTA: 6.00 a 10.00
+    DATE_ADD('2024-02-01', INTERVAL (n.n * 3) MONTH) AS fecha, -- feb, may, ago
+    CASE WHEN RAND() > 6 THEN 'Destacado' ELSE NULL END AS observaciones
+FROM alumno_cursado ac
+JOIN alumnos a ON ac.alumno_id = a.id
+JOIN materias m ON a.grado_id = m.grado_id
+JOIN (
+    SELECT 0 AS n UNION SELECT 1 UNION SELECT 2
+) n ON TRUE
+WHERE a.grado_id BETWEEN 3 AND 6;
+
+
+-- Mostrar todas las notas de un alumno específico (por nombre)
+SELECT 
+    a.nombre, a.apellido,
+    g.nombre AS grado,
+    s.nombre AS seccion,
+    m.nombre AS materia,
+    n.nota,
+    n.fecha,
+    n.observaciones
+FROM notas n
+JOIN alumno_cursado ac ON n.alumno_cursado_id = ac.id
+JOIN alumnos a ON ac.alumno_id = a.id
+JOIN grados g ON a.grado_id = g.id
+JOIN secciones s ON a.seccion_id = s.id
+JOIN materias m ON n.materia_id = m.id
+WHERE a.nombre = 'Mateo' AND a.apellido = 'Fernández'
+ORDER BY n.fecha;

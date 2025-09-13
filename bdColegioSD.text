@@ -1,0 +1,70 @@
+-- Grados (1ro, 2do, ..., 6to)
+CREATE TABLE grados (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(10) NOT NULL UNIQUE -- ej: '1ro', '2do'
+);
+
+-- Secciones (A, B, C) dentro de un grado
+CREATE TABLE secciones (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(5) NOT NULL, -- ej: 'A', 'B'
+    grado_id INT NOT NULL,
+    FOREIGN KEY (grado_id) REFERENCES grados(id),
+    UNIQUE(grado_id, nombre)
+);
+
+-- Profesores
+CREATE TABLE profesores (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    tipo ENUM('profesor', 'coordinador', 'director') NOT NULL,
+    grado_id INT, -- opcional: si coordina un grado
+    email VARCHAR(100),
+    telefono VARCHAR(20),
+    fecha_contratacion DATE,
+    FOREIGN KEY (grado_id) REFERENCES grados(id)
+);
+
+-- Materias por grado
+CREATE TABLE materias (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    grado_id INT NOT NULL,
+    FOREIGN KEY (grado_id) REFERENCES grados(id)
+);
+
+-- Alumnos
+CREATE TABLE alumnos (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    apellido VARCHAR(100) NOT NULL,
+    fecha_nacimiento DATE NOT NULL,
+    grado_id INT NOT NULL,
+    seccion_id INT NOT NULL,
+    FOREIGN KEY (grado_id) REFERENCES grados(id),
+    FOREIGN KEY (seccion_id) REFERENCES secciones(id)
+);
+
+-- Historial de grados cursados por alumno (¡clave!)
+CREATE TABLE alumno_cursado (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    alumno_id INT NOT NULL,
+    grado_id INT NOT NULL,
+    fecha_inicio DATE NOT NULL,
+    fecha_fin DATE,
+    activo BOOLEAN DEFAULT TRUE, -- ¡Muy útil para React!
+    FOREIGN KEY (alumno_id) REFERENCES alumnos(id),
+    FOREIGN KEY (grado_id) REFERENCES grados(id)
+);
+
+-- Notas
+CREATE TABLE notas (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    alumno_cursado_id INT NOT NULL,
+    materia_id INT NOT NULL,
+    nota DECIMAL(4,2) NOT NULL CHECK(nota BETWEEN 0 AND 20), -- ¡Validación extra!
+    fecha DATE NOT NULL,
+    observaciones TEXT,
+    FOREIGN KEY (alumno_cursado_id) REFERENCES alumno_cursado(id),
+    FOREIGN KEY (materia_id) REFERENCES materias(id)
+);
